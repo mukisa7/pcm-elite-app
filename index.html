@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>PCM Elite Machine</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body { font-family: Arial; background: #111; color: #0f0; padding: 20px; }
+    button { margin: 5px; padding: 10px; background: #222; color: #0f0; border: none; cursor: pointer; }
+    input { padding: 5px; margin: 5px; width: 100%; max-width: 300px; }
+    .card { background: #222; padding: 15px; margin: 10px 0; border-radius: 10px; }
+  </style>
+</head>
+<body>
+  <h1>PCM Elite Machine</h1>
+  <div class="card">
+    <h2 id="question">Press Generate</h2>
+    <input id="answer" placeholder="Type your answer here">
+    <button onclick="checkAnswer()">Submit</button>
+  </div>
+  <button onclick="generateQuestion()">Generate Question</button>
+  <p id="score">Score: 0</p>
+
+  <script>
+    let score = 0;
+    const questions = [
+      { q: "Derivative of sin x?", a: "cos x" },
+      { q: "Momentum formula?", a: "p = mv" },
+      { q: "Ohm's Law?", a: "V = IR" }
+    ];
+    let current = 0;
+
+    function generateQuestion() {
+      current = Math.floor(Math.random() * questions.length);
+      document.getElementById('question').innerText = questions[current].q;
+      document.getElementById('answer').value = "";
+    }
+
+    function checkAnswer() {
+      const ans = document.getElementById('answer').value.trim().toLowerCase();
+      if(ans === questions[current].a.toLowerCase()) {
+        alert("Correct ✅");
+        score++;
+      } else {
+        alert("Wrong ❌. Correct: " + questions[current].a);
+      }
+      document.getElementById('score').innerText = "Score: " + score;
+    }
+  </script>
+</body>
+    </html>
